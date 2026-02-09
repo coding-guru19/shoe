@@ -1,0 +1,244 @@
+:root {
+    --primary: #f39c12;
+    --secondary: #0f172a; /* deeper slate for luxury */
+    --accent: #e67e22;
+    --light: #f4f6f8;
+    --white: #ffffff;
+    --dark: #0b1220;
+}
+
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+    line-height: 1.7;
+    background: var(--light);
+    color: #1f2933;
+}
+
+/* ---------------- NAVIGATION ---------------- */
+nav {
+    background: linear-gradient(180deg, var(--secondary), var(--dark));
+    padding: 1rem 6%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 999;
+    border-bottom: 3px solid var(--primary);
+}
+
+.logo {
+    font-size: 1.4rem;
+    font-weight: 900;
+    letter-spacing: 1px;
+    color: var(--primary);
+    text-decoration: none;
+    margin-bottom: 0.6rem;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    justify-content: center;
+}
+
+.nav-links a {
+    color: var(--white);
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 6px 10px;
+    border-radius: 6px;
+    transition: background 0.25s, color 0.25s;
+}
+
+.nav-links a:hover {
+    background: rgba(255,255,255,0.08);
+}
+
+.nav-links a.active {
+    color: var(--primary);
+}
+
+/* ---------------- HERO ---------------- */
+.hero {
+    min-height: 70vh;
+    background:
+        linear-gradient(rgba(5,10,25,0.85), rgba(5,10,25,0.85)),
+        url('https://images.unsplash.com/photo-1541888946425-d81bb19480c5?auto=format&fit=crop&w=1400&q=80');
+    background-size: cover;
+    background-position: center;
+    padding: 3rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: var(--white);
+}
+
+.hero h1 {
+    font-size: 2.2rem;
+    font-weight: 900;
+    line-height: 1.15;
+    margin-bottom: 1rem;
+}
+
+.hero p {
+    max-width: 520px;
+    font-size: 1rem;
+    opacity: 0.9;
+    margin: auto;
+}
+
+/* ---------------- BUTTONS ---------------- */
+.btn {
+    display: inline-block;
+    margin-top: 1.8rem;
+    padding: 14px 34px;
+    border-radius: 999px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    color: var(--white);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 10px 25px rgba(243,156,18,0.35);
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 35px rgba(243,156,18,0.45);
+}
+
+.btn:active {
+    transform: scale(0.96);
+}
+
+/* ---------------- SECTIONS ---------------- */
+.container {
+    max-width: 1150px;
+    margin: auto;
+    padding: 4rem 6%;
+}
+
+h2 {
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: var(--secondary);
+    margin-bottom: 1.5rem;
+    position: relative;
+    padding-left: 16px;
+}
+
+h2::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 5px;
+    width: 6px;
+    height: 80%;
+    background: linear-gradient(var(--primary), var(--accent));
+    border-radius: 4px;
+}
+
+/* ---------------- GRID & CARDS ---------------- */
+.grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.6rem;
+}
+
+.card {
+    background: var(--white);
+    padding: 2rem;
+    border-radius: 16px;
+    box-shadow:
+        0 10px 25px rgba(0,0,0,0.05),
+        inset 0 1px 0 rgba(255,255,255,0.6);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 45px rgba(0,0,0,0.08);
+}
+
+.card p {
+    font-size: 0.95rem;
+    color: #4b5563;
+}
+
+/* ---------------- CEO SECTION ---------------- */
+.ceo-section {
+    background: linear-gradient(180deg, #f8fafc, #eef2f7);
+}
+
+.ceo-name {
+    margin-top: 1.2rem;
+    font-weight: 800;
+    color: var(--secondary);
+}
+
+/* ---------------- FORMS ---------------- */
+input,
+textarea,
+select {
+    width: 100%;
+    padding: 15px;
+    font-size: 1rem;
+    border-radius: 10px;
+    border: 1px solid #d1d5db;
+    background: #fff;
+    margin-bottom: 1rem;
+}
+
+input:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+/* ---------------- FOOTER ---------------- */
+footer {
+    background: linear-gradient(180deg, var(--secondary), var(--dark));
+    color: #9ca3af;
+    text-align: center;
+    padding: 2.2rem 1.5rem;
+    font-size: 0.8rem;
+}
+
+/* ---------------- DESKTOP ---------------- */
+@media (min-width: 768px) {
+    nav {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+
+    .logo {
+        margin-bottom: 0;
+    }
+
+    .nav-links {
+        gap: 26px;
+    }
+
+    .hero h1 {
+        font-size: 3.4rem;
+    }
+
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
